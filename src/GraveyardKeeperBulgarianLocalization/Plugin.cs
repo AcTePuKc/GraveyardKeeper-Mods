@@ -14,7 +14,7 @@ namespace GraveyardKeeperBulgarianLocalization
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "actepukc.graveyardkeeper.bulgarian";
-        public const string Version = "0.0.1";
+        public const string Version = "0.0.2";
         private const string Bulgarian = "bg";
         // Diagnostic only, intentionally separate from the 100 menu translations.
         private const string DisplayName = "Български (ѝЍ)";
@@ -128,6 +128,7 @@ namespace GraveyardKeeperBulgarianLocalization
                     }
                 }
                 CurrentLanguage.SetValue(null, bgResource);
+                NativeFontExtension.TryApply(instance.Logger);
                 instance.Logger.LogInfo($"Loaded bg pilot: {replacements.Count}/{bgResource.dict.Count} overrides, remaining entries English.");
                 return false;
             }
