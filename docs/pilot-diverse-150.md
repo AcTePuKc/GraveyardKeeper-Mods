@@ -1,0 +1,8 @@
+# Diverse 150-string benchmark
+The test is deliberately stratified, not a random estimate of full-game quality. A fixed 150-key sample (20 interface, 30 item names/descriptions, 30 quests, 60 dialogue, 10 formatting) excludes all 100 menu pilot keys. The input and the direct draft are hashed before local inference. Direct and post-editing use official context references. Raw models receive the English source, category/key and nearby English for items/dialogue; no direct output is supplied.
+The primary blind comparison is direct translation vs Hy-MT3 plus targeted QA. BgGPT and unedited Hy-MT3 are retained for separate raw inspection after voting. Hy-MT3 was selected for post-edit before observing this sample, because it was faster in the previous pilot. Same-author post-editing may be biased by prior direct work. Identical rows can be marked equal in bulk. The user may vote A/B, tie or neither and add comments, then export CSV and reveal.
+Run local comparison only after freezing input and direct output:
+    py -3 tools/compare_diverse_models.py translation-work/pilot-diverse-150
+After QA freeze:
+    py -3 tools/build_diverse_comparison.py translation-work/pilot-diverse-150
+Working files and original game-derived text are ignored by Git. The machine timings include model load, query and output writes. Direct freeze interval and QA are not instrumented active editing time; don't claim exact speed superiority from elapsed alone. Modification count is not equivalent to error rate.
