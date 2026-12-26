@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>GraveyardKeeperBulgarianLocalization</AssemblyName>
+    <RootNamespace>GraveyardKeeperBulgarianLocalization</RootNamespace>
+    <Version>0.0.1</Version>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <GameDir Condition="'$(GameDir)' == '' and '$(GRAVEYARD_KEEPER_DIR)' != ''">$(GRAVEYARD_KEEPER_DIR)</GameDir>
+    <GameManaged>$(GameDir)\Graveyard Keeper_Data\Managed</GameManaged>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+  </PropertyGroup>
+  <Target Name="ValidateGameDir" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.dll')" Text="Set GameDir to existing Graveyard Keeper with BepInEx." />
+    <Error Condition="!Exists('$(GameManaged)\Assembly-CSharp-firstpass.dll')" Text="Invalid original Graveyard Keeper GameDir." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(TranslationLabelsPath)' != ''">
+    <None Include="$(TranslationLabelsPath)" Link="translations\labels.txt" CopyToOutputDirectory="Always"/>
+  </ItemGroup>
+</Project>
