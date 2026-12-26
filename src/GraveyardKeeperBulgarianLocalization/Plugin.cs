@@ -14,11 +14,9 @@ namespace GraveyardKeeperBulgarianLocalization
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "actepukc.graveyardkeeper.bulgarian";
-        public const string Version = "0.0.4";
+        public const string Version = "0.0.5";
         private const string Bulgarian = "bg";
-        // Diagnostic only, intentionally separate from the 100 menu translations.
         private const string DisplayName = "Български";
-        private const int PilotCount = 100;
         private static Plugin instance;
         private static Dictionary<string, string> replacements;
         private static GJL bgResource;
@@ -32,8 +30,8 @@ namespace GraveyardKeeperBulgarianLocalization
             {
                 var directory = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
                 replacements = LoadLabels(Path.Combine(directory, "translations", "labels.txt"));
-                if (replacements.Count != PilotCount)
-                    throw new InvalidDataException($"Pilot must contain exactly {PilotCount} labels, got {replacements.Count}.");
+                if (replacements.Count == 0)
+                    throw new InvalidDataException("No Bulgarian labels were loaded.");
                 if (CurrentLanguage == null || AccessTools.Method(typeof(GJL), "LoadLanguageResource", new[] { typeof(string) }) == null)
                     throw new MissingMemberException("Unexpected localization API.");
                 // Install the guarded loading hook before making the option selectable.
@@ -109,7 +107,7 @@ namespace GraveyardKeeperBulgarianLocalization
                         clone.id = Bulgarian;
                         clone.dict = new Dictionary<string, string>();
                         clone.InitHashDictionary();
-                        if (clone.dict.Count < PilotCount)
+                        if (clone.dict.Count < replacements.Count)
                             throw new InvalidDataException("Unexpected English resource size.");
                         foreach (var pair in replacements)
                         {
