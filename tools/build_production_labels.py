@@ -28,7 +28,7 @@ def main():
             original=src[k]
             if tokens(v)!=tokens(original):issues.append((k,"markers",dict(tokens(original)),dict(tokens(v))))
             if (original.count("<"),original.count(">"))!=(v.count("<"),v.count(">")):issues.append((k,"highlight_count"))
-            if (original.count("\n"),original.count("\r"),original.count("\t"))!=(v.count("\n"),v.count("\r"),v.count("\t")):issues.append((k,"whitespace_count"))
+            if any(original.count(x)!=v.count(x) for x in ("\n","\r","\t",r"\n",r"\r",r"\t")):issues.append((k,"whitespace_or_escape_count"))
             if r["status"] not in ("reviewed","in_game","review"):raise ValueError("Invalid review status")
             if r["status"]!="reviewed":flags.append({"id":k,"status":r["status"],"note":r["note"]})
             target[k]=r

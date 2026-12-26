@@ -6,7 +6,7 @@ def main():
     src=rows(args.input);draft={}
     for l in sys.stdin.read().splitlines():
         if not l.strip():continue
-        x=l.split('|',2);idx=int(x[0]);v=x[1].replace('\\n','\n').replace('\\t','\t')
+        x=l.split('|',2);idx=int(x[0]);v=x[1].replace('\\n','\n').replace('\\t','\t').replace('[[BACKSLASH_T]]','\\t').replace('[[BACKSLASH_N]]','\\n')
         if idx in draft:raise ValueError(f"Duplicate index {idx}")
         draft[idx]=(v,x[2] if len(x)>2 else '')
     expected={r['source_index'] for r in src}
