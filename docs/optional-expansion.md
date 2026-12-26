@@ -1,0 +1,47 @@
+# Optional translation expansion - candidate inventory (2026-12-26)
+
+The existing 16 validated packages (637 strings) remain unchanged. A pinned public upstream source snapshot supplies another 23 Nexus mods (523 strings) and GYK Configuration Manager (26 strings). The versions reported in the mod changelogs match the author's current versions.json entries for the 23 mods. The new Bulgarian files are local QA candidates only: exact shipped English resource content and runtime rendering must still be checked against the published archive. No source files or binaries from upstream are tracked, and no new Nexus upload mode, release, or page is enabled.
+
+Source: [upstream project](https://github.com/p1xel8ted/Graveyard-Keeper-Mods), commit e1b55cece87bf50735ed7add4bbb2b821b978d05.
+
+## Candidates
+
+| Mod | Nexus ID | Source version | Texts |
+|---|---:|---|---:|
+| [Add Straight To Table](https://www.nexusmods.com/graveyardkeeper/mods/49) | 49 | 2.4.13 | 3 |
+| [Alchemy Research Redux](https://www.nexusmods.com/graveyardkeeper/mods/90) | 90 | 0.1.9 | 14 |
+| [Apple Trees Enhanced](https://www.nexusmods.com/graveyardkeeper/mods/54) | 54 | 2.7.15 | 27 |
+| [Dead Giveaway](https://www.nexusmods.com/graveyardkeeper/mods/159) | 159 | 0.1.1 | 32 |
+| [Decomp Delight](https://www.nexusmods.com/graveyardkeeper/mods/86) | 86 | 0.2.0 | 45 |
+| [Fog Be Gone](https://www.nexusmods.com/graveyardkeeper/mods/46) | 46 | 3.4.15 | 10 |
+| [Get Outta Ma Way](https://www.nexusmods.com/graveyardkeeper/mods/88) | 88 | 0.1.8 | 19 |
+| [Grave Changes Redux](https://www.nexusmods.com/graveyardkeeper/mods/89) | 89 | 0.2.0 | 14 |
+| GYK Configuration Manager | separate fork | 0.1.0 | 26 |
+| [I Build Where I Want](https://www.nexusmods.com/graveyardkeeper/mods/60) | 60 | 1.7.13 | 25 |
+| [I Neeeed Sticks](https://www.nexusmods.com/graveyardkeeper/mods/56) | 56 | 1.6.12 | 4 |
+| [Keepers Candles](https://www.nexusmods.com/graveyardkeeper/mods/87) | 87 | 0.2.1 | 32 |
+| [Max Buttons Redux](https://www.nexusmods.com/graveyardkeeper/mods/59) | 59 | 1.4.0 | 3 |
+| [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55) | 55 | 2.3.7 | 53 |
+| [Moar Pallets](https://www.nexusmods.com/graveyardkeeper/mods/157) | 157 | 0.1.1 | 18 |
+| [Moar Wells](https://www.nexusmods.com/graveyardkeeper/mods/158) | 158 | 0.1.1 | 8 |
+| [New Game At Bottom](https://www.nexusmods.com/graveyardkeeper/mods/43) | 43 | 2.2.11 | 3 |
+| [Queue Everything](https://www.nexusmods.com/graveyardkeeper/mods/57) | 57 | 2.2.1 | 52 |
+| [Regeneration Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/66) | 66 | 1.1.13 | 12 |
+| [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | 125 | 0.1.7 | 20 |
+| [Show Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/81) | 81 | 0.2.0 | 58 |
+| [Thoughtful Reminders](https://www.nexusmods.com/graveyardkeeper/mods/52) | 52 | 2.3.1 | 38 |
+| [Trees No More](https://www.nexusmods.com/graveyardkeeper/mods/50) | 50 | 2.5.15 | 20 |
+| [Wheres Ma Veggies](https://www.nexusmods.com/graveyardkeeper/mods/76) | 76 | 0.1.12 | 13 |
+
+## Testing
+
+- A DLL disabled at the loader level does not register its F1 settings. A loaded mod with its internal master/features toggled off may show the settings, but check each mod's implementation: a feature toggle is not the same as a guarantee that no patches run.
+- Use isolated batches in a test copy or temporary test plugin profile, start at the main menu, do not load the owner's normal saves with new gameplay mods. Keep a rollback inventory. Never install all gameplay mods just to preview the language files.
+- Queue Everything requires Rest In Patches. Rest In Patches replaces the functionality of the installed Fix Player Judder and Footprint Performance; do not co-install blindly.
+- GYK Configuration Manager 0.1.0 is an alternate fork, not another language file for the currently installed upstream ConfigurationManager.dll. It disables itself if the upstream version is present. Test the replacement separately.
+- Misc. Bits and Bobs overlaps with speed mods; Show Me Moar can write DPI registry and manifest settings only when enabled. Do not apply DPI changes for translation QA.
+- Confirm exact shipped English JSON, version, paths and hashes, then inspect F1, selected messages and any formatting/enum labels. Keep untranslated enum labels matched to the UI until verified. Avoid unsupported/obsolete mods from lifetime download rankings.
+
+## Release roadmap: opt-in update check for our main localization
+
+At the first public release, implement a configurable notice about a newer published version in F1 / on the main menu, with a link to the official project download. Compare semantic version numbers against a small public release manifest, only after the public location exists; do not embed Nexus credentials or contact a service while the repository is private. Use an asynchronous, timeout-bounded check, cache the result, and fail silently on network errors. Never replace a loaded DLL or silently install code. The first release only checks and offers a download; an explicit, game-closed update flow can be considered separately. Verify opt-out, prereleases, unreachable server, and version comparison offline before release.
