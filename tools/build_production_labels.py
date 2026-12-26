@@ -1,12 +1,13 @@
 """Validate partial Bulgarian localization and emit the native labels format."""
 import argparse, collections, hashlib, json, pathlib, re
-ICONS = frozenset("slv gld brz wskull happy rskull skull b cross wr g r rel faith hp en speak sci fame marketing pntgrm refugee_happiness_filler refugee_happiness_slot refugee_happiness refugee_water gratitude_points soul_zone_capacity".split()) | {"gratitude points"} | {f"d{i}" for i in range(1,7)}
+ICONS = frozenset("slv gld brz wskull happy rskull skull b cross wr g r rel faith hp en speak sci fame marketing pntgrm refugee_happiness_filler refugee_happiness_slot refugee_happiness refugee_water gratitude_points soul_zone_capacity tavern x2".split()) | {"gratitude points"} | {f"d{i}" for i in range(1,7)}
 ICON_RE=re.compile(r"\(\([A-Za-z0-9_ ]+\)\)|\([A-Za-z0-9_ ]+\)")
 def tokens(text):
     result=collections.Counter(re.findall(r"%\d+",text))
     for match in ICON_RE.finditer(text):
         token=match.group()
         if token.strip("()") in ICONS:result[token]+=1
+    if text.count("(*)"):result["(*)"]+=text.count("(*)")
     return result
 def encode(text):
     return text.replace("\\","\\\\").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t")
