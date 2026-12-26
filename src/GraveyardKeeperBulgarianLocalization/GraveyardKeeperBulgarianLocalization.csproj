@@ -6,7 +6,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>GraveyardKeeperBulgarianLocalization</AssemblyName>
     <RootNamespace>GraveyardKeeperBulgarianLocalization</RootNamespace>
-    <Version>0.0.2</Version>
+    <Version>0.0.3</Version>
     <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <GameDir Condition="'$(GameDir)' == '' and '$(GRAVEYARD_KEEPER_DIR)' != ''">$(GRAVEYARD_KEEPER_DIR)</GameDir>
     <GameManaged>$(GameDir)\Graveyard Keeper_Data\Managed</GameManaged>

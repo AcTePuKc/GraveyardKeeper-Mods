@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using BepInEx.Logging;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
 
 namespace GraveyardKeeperBulgarianLocalization
 {
@@ -99,11 +100,21 @@ namespace GraveyardKeeperBulgarianLocalization
                     }
                 }
 
-                // Clone the non-readable original atlas and perform GPU-to-GPU copies.
-                // No CPU ReadPixels, no regenerated font, no original bitmap distributed.
-                newTexture = UnityEngine.Object.Instantiate(source);
+                // Instantiate(non-readable Texture2D) can silently produce a 0×0 texture in Unity 2020.
+                // Allocate explicit matching GPU storage, discard the CPU copy before GPU copying.
+                newTexture = new Texture2D(source.width, source.height, source.graphicsFormat, TextureCreationFlags.None);
                 newTexture.name = "gui_atlas_bg_grave_extension";
                 newTexture.hideFlags = HideFlags.DontSave;
+                newTexture.filterMode = source.filterMode;
+                newTexture.wrapModeU = source.wrapModeU;
+                newTexture.wrapModeV = source.wrapModeV;
+                newTexture.wrapModeW = source.wrapModeW;
+                newTexture.anisoLevel = source.anisoLevel;
+                newTexture.mipMapBias = source.mipMapBias;
+                newTexture.Apply(false, true);
+                if (newTexture.width != source.width || newTexture.height != source.height ||
+                    newTexture.graphicsFormat != source.graphicsFormat || newTexture.mipmapCount != source.mipmapCount)
+                    throw new InvalidDataException("Allocated font atlas format or dimensions differ.");
                 Graphics.CopyTexture(source, newTexture);
                 foreach (var plan in Plans)
                 {
@@ -114,6 +125,8 @@ namespace GraveyardKeeperBulgarianLocalization
                     CopyRect(source, newTexture, plan.Sx + plan.Ax, plan.Sy + plan.Ay,
                         plan.Aw, plan.Ah, plan.Sx + plan.Dx + (bw - plan.Aw) / 2, plan.Sy + plan.Dy);
                 }
+                VerifyGpuCopies(source, newTexture);
+                log.LogInfo("Verified complete GPU atlas pixel diff before swapping material.");
                 newMaterial = new Material(oldMaterial);
                 newMaterial.name = "gui_atlas_bg_grave_material";
                 newMaterial.mainTexture = newTexture;
@@ -195,6 +208,59 @@ namespace GraveyardKeeperBulgarianLocalization
             target.channel=g.channel; target.kerning=g.kerning;
         }
 
+        private static void VerifyGpuCopies(Texture2D source, Texture2D target)
+        {
+            // Graphics.CopyTexture can log errors without throwing. Never publish an unverified texture.
+            if (!SystemInfo.supportsAsyncGPUReadback)
+                throw new NotSupportedException("GPU readback unavailable; native atlas retained.");
+            var beforeRequest = AsyncGPUReadback.Request(source, 0, TextureFormat.RGBA32);
+            var afterRequest = AsyncGPUReadback.Request(target, 0, TextureFormat.RGBA32);
+            beforeRequest.WaitForCompletion();
+            afterRequest.WaitForCompletion();
+            if (beforeRequest.hasError || afterRequest.hasError)
+                throw new InvalidDataException("GPU atlas readback failed.");
+            var rawBefore = beforeRequest.GetData<Color32>();
+            var rawAfter = afterRequest.GetData<Color32>();
+            var before = rawBefore.ToArray();
+            var after = rawAfter.ToArray();
+            if (before.Length != AtlasSize*AtlasSize || after.Length != before.Length)
+                throw new InvalidDataException("Unexpected GPU atlas readback dimensions.");
+            // GPU readback row orientation can vary between APIs. Test both with the same source/destination mapping.
+            if (!MatchesExpected(before, after, false) && !MatchesExpected(before, after, true))
+                throw new InvalidDataException("GPU atlas pixel verification failed; original atlas retained.");
+        }
+
+        private static bool MatchesExpected(Color32[] before, Color32[] actual, bool flip)
+        {
+            var expected = (Color32[])before.Clone();
+            foreach (var p in Plans)
+            {
+                int bw = p.Base[3], bh = p.Base[4];
+                CopyPixels(before, expected, p.Sx+p.Base[1], p.Sy+p.Base[2],
+                    bw,bh,p.Sx+p.Dx,p.Sy+p.Dy+p.Rise,flip);
+                CopyPixels(before, expected, p.Sx+p.Ax,p.Sy+p.Ay,p.Aw,p.Ah,
+                    p.Sx+p.Dx+(bw-p.Aw)/2,p.Sy+p.Dy,flip);
+            }
+            for (int i=0;i<expected.Length;i++)
+            {
+                Color32 a=expected[i], b=actual[i];
+                if (a.r!=b.r || a.g!=b.g || a.b!=b.b || a.a!=b.a) return false;
+            }
+            // Assert at least one intended pixel changed; a zero-sized or empty copy cannot pass.
+            for (int i=0;i<before.Length;i++)
+                if (before[i].a != actual[i].a) return true;
+            return false;
+        }
+
+        private static void CopyPixels(Color32[] src, Color32[] dst, int x,int y,int w,int h,int dx,int dy,bool flip)
+        {
+            for (int row=0;row<h;row++)
+            {
+                int sy=flip?AtlasSize-1-(y+row):y+row;
+                int ty=flip?AtlasSize-1-(dy+row):dy+row;
+                Array.Copy(src,sy*AtlasSize+x,dst,ty*AtlasSize+dx,w);
+            }
+        }
         private static void CopyRect(Texture2D src, Texture2D dst, int x, int y, int w, int h, int dx, int dy)
         {
             Graphics.CopyTexture(src, 0, 0, x, src.height-y-h, w, h, dst, 0, 0, dx, dst.height-dy-h);
