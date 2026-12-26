@@ -1,0 +1,79 @@
+name: Publish optional translation to Nexus
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optional-nexus-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Resolve exact translation and version
+        id: release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python tools/release_optional_mods.py resolve --tag "$RELEASE_TAG"
+      - name: Package verified translation
+        id: package
+        env:
+          MOD_KEY: ${{ steps.release.outputs.key }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: python tools/release_optional_mods.py package --key "$MOD_KEY" --version "$VERSION"
+      - name: Attach archive to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          ARCHIVE: ${{ steps.package.outputs.archive_path }}
+        run: gh release upload "$RELEASE_TAG" "$ARCHIVE" --clobber
+      - name: Verify Nexus destination
+        if: ${{ steps.release.outputs.nexusPublished == 'true' }}
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          NEXUS_GAME_DOMAIN: ${{ steps.release.outputs.nexusGameDomain }}
+          NEXUS_MOD_ID: ${{ secrets[steps.release.outputs.nexusModIdSecret] }}
+          NEXUS_FILE_ID: ${{ secrets[steps.release.outputs.nexusFileIdSecret] }}
+          EXPECTED_PAGE_NAME: ${{ steps.release.outputs.label }}
+          EXPECTED_FILE_NAME: ${{ steps.release.outputs.fileName }}
+          UPLOAD_MODE: ${{ steps.release.outputs.nexusUploadMode }}
+          ORIGINAL_IDS: ${{ steps.release.outputs.original_ids }}
+        run: node .github/scripts/nexus-preflight.mjs
+      - name: Bootstrap first Nexus file
+        if: ${{ steps.release.outputs.nexusPublished == 'true' && steps.release.outputs.nexusUploadMode == 'first' }}
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          NEXUS_GAME_DOMAIN: ${{ steps.release.outputs.nexusGameDomain }}
+          NEXUS_MOD_ID: ${{ secrets[steps.release.outputs.nexusModIdSecret] }}
+          RELEASE_ASSET: ${{ steps.package.outputs.archive_path }}
+          MOD_VERSION: ${{ steps.release.outputs.version }}
+          MOD_DISPLAY_NAME: ${{ steps.release.outputs.fileName }}
+          MOD_DESCRIPTION: ${{ steps.package.outputs.description }}
+          MOD_FILE_CATEGORY: ${{ steps.release.outputs.category }}
+        run: node .github/scripts/nexus-bootstrap-upload.mjs
+      - name: Update existing Nexus file
+        if: ${{ steps.release.outputs.nexusPublished == 'true' && steps.release.outputs.nexusUploadMode == 'update' }}
+        uses: Nexus-Mods/upload-action@c96019556046053aa26044b44396cd38929daf23
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ secrets[steps.release.outputs.nexusFileIdSecret] }}
+          filename: ${{ steps.package.outputs.archive_path }}
+          version: ${{ steps.release.outputs.version }}
+          display_name: ${{ steps.release.outputs.fileName }}
+          description: ${{ steps.package.outputs.description }}
+          category: ${{ steps.release.outputs.category }}
+          archive_existing_version: false
+          update_mod_version: true

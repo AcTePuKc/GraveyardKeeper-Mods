@@ -1,0 +1,50 @@
+name: Package optional Bulgarian translations
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod_key:
+        description: 'Translation key or all'
+        required: true
+        default: 'all'
+        type: string
+  pull_request:
+    paths:
+      - 'mods/**'
+      - 'release/**'
+      - 'tools/release_optional_mods.py'
+      - 'tests/test_optional_releases.py'
+      - 'tests/nexus-preflight.test.mjs'
+      - '.github/scripts/**'
+      - '.github/workflows/optional-package.yml'
+      - '.github/workflows/nexus-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Offline release tests
+        run: |
+          python tests/test_optional_releases.py
+          node --test tests/nexus-preflight.test.mjs
+          node --check .github/scripts/nexus-bootstrap-upload.mjs
+      - name: Validate and package
+        env:
+          MOD_KEY: ${{ inputs.mod_key || 'all' }}
+        run: |
+          python tools/release_optional_mods.py validate
+          python tools/release_optional_mods.py package --key "$MOD_KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optional-bulgarian-translations
+          path: dist/optional-mods/*.zip
+          if-no-files-found: error
