@@ -9,6 +9,13 @@ def tokens(text):
         if token.strip("()") in ICONS:result[token]+=1
     if text.count("(*)"):result["(*)"]+=text.count("(*)")
     return result
+# Native BMSymbol sequence (gratitude_points) is registered against techpoint_drop_smile.
+# English has a source typo in this one label; do not generalize this exception.
+def expected_tokens(key,source):
+    if key == "b_grat_points_incr_d":
+        source=source.replace("(gratitude points)","(gratitude_points)")
+    return tokens(source)
+
 def encode(text):
     return text.replace("\\","\\\\").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t")
 def rows(path):
@@ -27,7 +34,7 @@ def main():
             if k in target or k not in src or k in alias or not src[k].strip() or not v.strip() or any(x in k for x in ("\t","\r","\n")):
                 raise ValueError(f"Invalid, repeated, empty or shadowed key: {k!r}")
             original=src[k]
-            if tokens(v)!=tokens(original):issues.append((k,"markers",dict(tokens(original)),dict(tokens(v))))
+            if tokens(v)!=expected_tokens(k,original):issues.append((k,"markers",dict(expected_tokens(k,original)),dict(tokens(v))))
             if (original.count("<"),original.count(">"))!=(v.count("<"),v.count(">")):issues.append((k,"highlight_count"))
             if any(original.count(x)!=v.count(x) for x in ("\n","\r","\t",r"\n",r"\r",r"\t")):issues.append((k,"whitespace_or_escape_count"))
             if r["status"] not in ("reviewed","in_game","review"):raise ValueError("Invalid review status")
