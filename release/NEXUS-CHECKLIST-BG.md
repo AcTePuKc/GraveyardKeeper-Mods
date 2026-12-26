@@ -2,6 +2,8 @@
 
 Преди първото публикуване проверете разрешенията на автора и преводите в играта. Създайте отделна страница за всеки превод в Graveyard Keeper, добавете оригиналния мод като изискване и посочете p1xel8ted. Добавете основния български превод като изискване, когато получи собствена страница.
 
+За актуалната Windows версия на GK1 посочете BepInEx 5 Windows x86 (тестван 5.4.23.6, [пакет №79](https://www.nexusmods.com/graveyardkeeper/mods/79)). x64 не е подходящ за текущия 32-битов изпълним файл. Не изисквайте отделния loader fix при работещ x86 BepInEx.
+
 | Превод | Оригинал | Версия на оригинала | Текстове | MOD ID secret | FILE ID secret |
 |---|---|---|---:|---|---|
 | Auto-Loot Heavies - Bulgarian Translation | [Auto-Loot Heavies](https://www.nexusmods.com/graveyardkeeper/mods/51) | 3.5.9 | 33 | `NEXUS_MOD_ID_AUTO_LOOT_HEAVIES_BG` | `NEXUS_FILE_ID_AUTO_LOOT_HEAVIES_BG` |

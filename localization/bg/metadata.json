@@ -3,5 +3,6 @@
   "eligibleTranslatedKeys": 10124,
   "sha256": "9d0bd5ec74f8d0c2747dec1aefdd86f173cc1b229d70c4a0c2dbc1de9e655625",
   "bepinexTested": "5.4.23.6",
+  "bepinexTestedArchitecture": "x86",
   "status": "early beta; ongoing in-game validation"
 }

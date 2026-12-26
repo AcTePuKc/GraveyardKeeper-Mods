@@ -13,6 +13,8 @@ Original Nexus mod IDs are known and never valid upload destinations.
 - Each archive contains exactly one JSON, under BepInEx/plugins/<Mod>/lang, without original files, DLLs, docs or working data.
 - Before making a public repository/release, review rights/credit, test in game, and add the link to the base Bulgarian game localization to each Nexus description. No publicity has been authorized or attempted.
 
+For the current Windows game build, all installation descriptions specify BepInEx 5 x86 (tested with 5.4.23.6). See the [main installation guide](README-BASE-BG.txt).
+
 ## First Nexus page for a translation
 
 1. Use `NEXUS-CHECKLIST-BG.md` and the corresponding `nexus-description.bbcode`. Create a **new** Nexus translation page matching the exact configured label. Select the translation category and add the original mod and the base Bulgarian localization as requirements. No original asset is included.

@@ -2,7 +2,8 @@
 
 Съвместимост: 2.2.4 на оригиналния мод. Преведени текстове: 100.
 Оригиналният мод е дело на p1xel8ted: https://www.nexusmods.com/graveyardkeeper/mods/62
-Изисква работещ BepInEx и основния български езиков пакет за Graveyard Keeper.
+Изисква работещ BepInEx 5 за Windows x86 (32-битов; тестван с 5.4.23.6) и основния български езиков пакет за Graveyard Keeper.
+BepInEx: https://www.nexusmods.com/graveyardkeeper/mods/79
 Архивът съдържа единствено нашия файл WheresMaStorage.bg.json; не съдържа оригиналния мод.
 
 Инсталация:
