@@ -1,0 +1,20 @@
+# Font investigation, after pilot visual test
+
+User confirmed the Bulgarian menu displays correctly. Screenshot of the language option shows Български () with both missing glyphs; main menu displays Cyrillic normally. No actual font fix has been installed.
+
+The original game uses NGUI UIFont/BMFont, not the GK2 TTF runtime. Original atlas is gui_atlas (resources.assets path ID 5972, 1024 × 1024 RGBA32, runtime texture not readable). Shared UIAtlas path ID 151321, material gui_atlas path ID 2. Six native Latin/Cyrillic bitmap font sprites have И/и and Ё/ё, й/Й and Latin grave accents è/È, but lack U+045D and U+040D. The header font object also lacks them; its spriteName is empty and UVRect differs from dimensions; determine live usage before changing it. Micro font and East Asian fonts lack most Cyrillic and are not the normal Bulgarian UI fonts.
+
+Read-only occupancy scans verified enough transparent, unoccupied space in each six sprite rectangles for the two proposed glyph rectangles (one-pixel margin). Coordinates are font-local, top-left origin; not asserted for any future build:
+
+| Font | ѝ rect (x,y,w,h) | Ѝ rect (x,y,w,h) |
+|---|---|---|
+| small_font | 7,1,5,9 | 14,1,6,11 |
+| tiny_font | 141,1,4,8 | 147,1,5,10 |
+| big_font_bold | 36,1,7,10 | 45,1,7,12 |
+| big_font | 60,1,5,9 | 67,1,6,11 |
+| small_font_bold | 233,1,6,9 | 241,1,6,11 |
+| gothic_font | 120,1,8,10 | 130,1,8,14 |
+
+Recommended approach: derive grave accents from original glyph pixels and keep original base И/и, offsets, advance and size; generate a small deterministic runtime-only patch using a cloned atlas texture/material, no whole original atlas distributed or game asset modified. Validate transparent region and expected atlas dimensions, font IDs and original glyph metrics before applying. Visual proof against original pixels and runtime tests for all active fonts; keep English/Russian unchanged. User's BMFont tools may be useful if native atlas extension is not sufficient, but replacing with GK2 TTF changes layout and rendering style.
+
+Screenshot also showed Fullscreen, Disabled and Hardware untranslated despite keys in the 100-entry pilot. OptionsMenuGUI uses hardcoded English arrays for screen/cursor modes and GJL-based keys for vsync; inspect setup/change callbacks, localize display labels only where bg selected, keep indices and behavior unchanged. These are technical UI paths rather than new translated text. No extra translation beyond the 100 until approved.
