@@ -14,7 +14,7 @@ namespace GraveyardKeeperBulgarianLocalization
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "actepukc.graveyardkeeper.bulgarian";
-        public const string Version = "0.0.11";
+        public const string Version = "0.0.12";
         private const string Bulgarian = "bg";
         private const string DisplayName = "Български";
         private static Plugin instance;
@@ -22,6 +22,7 @@ namespace GraveyardKeeperBulgarianLocalization
         private static GJL bgResource;
         private static readonly FieldInfo CurrentLanguage = AccessTools.Field(typeof(GJL), "cur_lng");
         private Harmony harmony;
+        private bool coreReady;
 
         private void Awake()
         {
@@ -44,7 +45,8 @@ namespace GraveyardKeeperBulgarianLocalization
                     harmony.UnpatchSelf();
                     throw;
                 }
-                Logger.LogInfo($"Bulgarian pilot {Version}: {replacements.Count} labels; language option registered.");
+                coreReady = true;
+                Logger.LogInfo($"Bulgarian localization {Version}: {replacements.Count} labels; language option registered.");
             }
             catch (Exception e)
             {
@@ -52,6 +54,24 @@ namespace GraveyardKeeperBulgarianLocalization
             }
         }
 
+        private void Start()
+        {
+            if (!coreReady) return;
+            try
+            {
+                if (Config.Bind("Compatibility", "TranslateSupportedMods", true,
+                    "Translate selected UI labels from supported optional mods when Bulgarian is active.").Value)
+                {
+                    OptionalModTextPatches.Install(Id,
+                        () => bgResource != null && ReferenceEquals(CurrentLanguage.GetValue(null), bgResource),
+                        Logger);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning("Optional mod translation skipped: " + ex.GetType().Name);
+            }
+        }
         private static void RegisterLanguage()
         {
             var fields = new[]
