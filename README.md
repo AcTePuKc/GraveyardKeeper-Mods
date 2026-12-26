@@ -1,6 +1,6 @@
 # Graveyard Keeper — Bulgarian localization
 
-Independent localization of the original Graveyard Keeper (not Graveyard Keeper 2).
+Independent localization of the original Graveyard Keeper (not [Graveyard Keeper 2](https://github.com/AcTePuKc/GraveyardKeeper2-Mods)).
 
 The full first Bulgarian text draft is complete for 10,124 eligible native English entries. Direct translation based on English and other official reference languages, with contextual review and automated structural validation. Version 0.0.12 is the staged early-beta candidate, incorporating the owner review and source-backed technical fixes. Full-coverage in-game validation remains pending. See docs/production-workflow.md.
 
