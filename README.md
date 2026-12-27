@@ -1,5 +1,7 @@
 # Graveyard Keeper — Bulgarian localization
 
+**English** · [Български](README.bg.md)
+
 Independent localization of the original Graveyard Keeper (not [Graveyard Keeper 2](https://github.com/AcTePuKc/GraveyardKeeper2-Mods)).
 
 The full first Bulgarian text draft is complete for 10,124 eligible native English entries. Direct translation based on English and other official reference languages, with contextual review and automated structural validation. Version 0.1.0 is the first public beta, incorporating the owner review and source-backed technical fixes. The owner played for over an hour without finding a concerning issue; full-coverage in-game validation remains pending. See docs/production-workflow.md.
@@ -23,7 +25,7 @@ The checked early-beta Bulgarian output (10,124 keys, version 0.1.0) is tracked 
 
 [**Browse the Bulgarian mod translation catalog / Каталог на преводите на модове**](mods/README.md).
 
-All 40 native Bulgarian language files have been drafted (39 game mods and the alternative GYK Configuration Manager, 1,186 strings). **18 mods / 710 strings** match their released English resources and have been loaded in our test installation; F1 localization has been checked, but full gameplay coverage remains pending. The remaining **22 files / 476 strings** match upstream source and await published archive and runtime checks. The optional translations are not yet released on Nexus; integration with p1xel8ted has been proposed. The main game translation works independently and does not bundle any other mods.
+All 40 native Bulgarian language files have been drafted (39 game mods and the alternative GYK Configuration Manager, 1,186 strings). **21 mods / 803 strings** match their released English resources and have been loaded in our test installation; F1 localization has been checked, but full gameplay coverage remains pending. The remaining **19 files / 383 strings** match upstream source and await published archive and runtime checks. The optional translations are not yet released on Nexus; integration with p1xel8ted has been proposed. The main game translation works independently and does not bundle any other mods.
 
 ### Recommended optional mods (tested installation)
 
@@ -34,8 +36,9 @@ Pick only the mods whose gameplay changes you want. Download the originals from 
 | Fixes and interface | [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125), [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55), [No Intros](https://www.nexusmods.com/graveyardkeeper/mods/47), [Save Now](https://www.nexusmods.com/graveyardkeeper/mods/41) |
 | Travel, time and stamina | [Beam Me Up Gerry](https://www.nexusmods.com/graveyardkeeper/mods/61), [Longer Days](https://www.nexusmods.com/graveyardkeeper/mods/53), [Exhaust-less](https://www.nexusmods.com/graveyardkeeper/mods/42) |
 | Inventory, loot and trade | [Where’s Ma Storage](https://www.nexusmods.com/graveyardkeeper/mods/62), [Auto-Loot Heavies](https://www.nexusmods.com/graveyardkeeper/mods/51), [Gerry’s Junk Trunk](https://www.nexusmods.com/graveyardkeeper/mods/64), [Economy Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/67) |
-| Crafting and resources | [FasterCraft Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/65), [Give Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/70), [The Seed Equalizer](https://www.nexusmods.com/graveyardkeeper/mods/58), [No Time For Fishing](https://www.nexusmods.com/graveyardkeeper/mods/44), [Where’s Ma Points](https://www.nexusmods.com/graveyardkeeper/mods/71) |
+| Crafting and resources | [FasterCraft Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/65), [Give Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/70), [The Seed Equalizer](https://www.nexusmods.com/graveyardkeeper/mods/58), [No Time For Fishing](https://www.nexusmods.com/graveyardkeeper/mods/44), [Where’s Ma Points](https://www.nexusmods.com/graveyardkeeper/mods/71), [Queue Everything](https://www.nexusmods.com/graveyardkeeper/mods/57), [Max Buttons Redux](https://www.nexusmods.com/graveyardkeeper/mods/59) |
 | Church and morgue | [Pray The Day Away](https://www.nexusmods.com/graveyardkeeper/mods/72), [Bring Out Yer Dead](https://www.nexusmods.com/graveyardkeeper/mods/73) |
+| Reminders | [Thoughtful Reminders](https://www.nexusmods.com/graveyardkeeper/mods/52) |
 
 For obsolete and overlapping mods, see [Outdated / Consolidated](mods/README.md#outdated--consolidated--по-стари-и-обединени-модове). In particular, Rest In Patches replaces the main functions of Fix Player Judder and Footprint Performance; Misc. Bits and Bobs offers a constant movement-speed multiplier as an alternative to SprintOn (not equivalent sprint mechanics). A working standard Configuration Manager is still supported.
 
