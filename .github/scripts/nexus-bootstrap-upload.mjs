@@ -108,8 +108,8 @@ const file = await expectJson(await api('/mod-files', {
 }), 'Create first Nexus mod file');
 
 const fileId = file?.data?.id;
-if (!fileId) throw new Error('Nexus created a file but returned no file-group ID. Inspect the Nexus page before retrying.');
-console.log(`Created Nexus file-group ID (verify in Nexus Files > Advanced): ${fileId}`);
+if (!fileId) throw new Error('Nexus created a file but returned no response ID. Inspect the Nexus page before retrying.');
+console.log(`Nexus upload response ID (do not use as persistent file-group ID without UI verification): ${fileId}`);
 if (process.env.GITHUB_STEP_SUMMARY) {
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Nexus bootstrap upload\n\nCreated the first Nexus file. Verify this file-group ID in Nexus Files > Advanced before adding it as the matching \`NEXUS_FILE_ID_*\` GitHub secret before the next release:\n\n- **Nexus File ID:** \`${fileId}\`\n`);
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Nexus bootstrap upload\n\nCreated the first Nexus file. Find and verify the permanent file-group ID in Nexus Files > Advanced before setting the matching \`NEXUS_FILE_ID_*\` GitHub secret before the next release:\n\n- **API response ID (not verified as the permanent file-group ID):** \`${fileId}\`\n`);
 }

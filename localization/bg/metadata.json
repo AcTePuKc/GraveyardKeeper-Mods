@@ -1,8 +1,10 @@
 {
-  "version": "0.0.12",
+  "version": "0.1.0",
   "eligibleTranslatedKeys": 10124,
   "sha256": "9d0bd5ec74f8d0c2747dec1aefdd86f173cc1b229d70c4a0c2dbc1de9e655625",
   "bepinexTested": "5.4.23.6",
   "bepinexTestedArchitecture": "x86",
-  "status": "early beta; ongoing in-game validation"
+  "status": "early beta; ongoing in-game validation",
+  "dllSHA256": "19f31275474535344d98396672d9574d7fc57c5e03942439b125c790d17416f5",
+  "archiveSHA256": "f66fd320ae04a962c05c989abec06adfbc377b8ceabbf55346a0447e8c7e890d"
 }

@@ -70,3 +70,17 @@
 Благодарности на [p1xel8ted](https://github.com/p1xel8ted/Graveyard-Keeper-Mods) за оригиналните модове и езиковата им система.
 
 [Технически бележки за проверката](../docs/optional-expansion.md) · [Информация за публикуването](../release/README.md)
+
+## Outdated / Consolidated — по-стари и обединени модове
+
+Следните модове не са част от българския пакет. За тях не подготвяме отделни преводи, когато съответната функционалност вече се поддържа от актуален мод. Това са препоръчани варианти за бъдеща конфигурация, а не задължителни зависимости на основната локализация.
+
+| По-стар мод | Препоръчан вариант | Бележка |
+|---|---|---|
+| [Fix Player Judder](https://www.nexusmods.com/graveyardkeeper/mods/75) | [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | Гладко движение; не инсталирайте двата едновременно. |
+| [Footprint Performance](https://www.nexusmods.com/graveyardkeeper/mods/83) | [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | Ограничение и плавно изчезване на следите; настройките не са напълно идентични. |
+| Стандартен Configuration Manager | [GYK Configuration Manager](https://github.com/p1xel8ted/Graveyard-Keeper-Mods/tree/main/src/GYKConfigurationManager) | Локализирана алтернатива, в процес на проверка. Използвайте само единия. |
+| [SprintOn](https://www.nexusmods.com/graveyardkeeper/mods/82) | [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55) (ако е нужно само ускорено движение) | Частично припокриване: SprintOn добавя отделен спринт с разход на енергия. Не комбинирайте настройки за скорост на играча. |
+| GYK Helper (архивиран) | Не е необходим при преминаване към актуалните самостоятелни модове | Запазете го, докато използвате SprintOn или друг мод, който зависи от библиотеката. |
+
+Преди смяна на модовете направете резервно копие на конфигурацията и запазените игри. Не е необходимо да ги сменяте, ако настоящата ви конфигурация работи и предпочитате функциите ѝ. Основният български превод не съдържа чужди модове.

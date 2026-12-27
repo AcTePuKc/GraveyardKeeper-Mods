@@ -1,0 +1,102 @@
+name: Publish base Bulgarian localization to Nexus
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing GitHub release tag (vX.Y.Z)
+        required: true
+        type: string
+      mode:
+        description: First upload or update existing group
+        type: choice
+        options: [first, update]
+        required: true
+        default: first
+      page_name:
+        description: Exact Nexus page title (or set repository variable NEXUS_BULGARIAN_LOCALIZATION_PAGE_NAME)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: nexus-base-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v') }}
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+      UPLOAD_MODE: ${{ inputs.mode || 'update' }}
+      NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+      NEXUS_MOD_ID: ${{ secrets.NEXUS_BULGARIAN_LOCALIZATION_MOD_ID }}
+      NEXUS_FILE_ID: ${{ secrets.NEXUS_BULGARIAN_LOCALIZATION_FILE_ID }}
+      NEXUS_GAME_DOMAIN: graveyardkeeper
+      EXPECTED_PAGE_NAME: ${{ inputs.page_name || vars.NEXUS_BULGARIAN_LOCALIZATION_PAGE_NAME }}
+      EXPECTED_FILE_NAME: Graveyard Keeper - Bulgarian Localization
+    steps:
+      - name: Validate release routing
+        id: route
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$UPLOAD_MODE" == update && -z "$NEXUS_FILE_ID" && "$GITHUB_EVENT_NAME" == release ]]; then
+            echo "Skipping automatic upload: run first mode manually."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ -n "$EXPECTED_PAGE_NAME" && -n "$NEXUS_MOD_ID" && -n "$NEXUS_API_KEY" ]]
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.route.outputs.enabled == 'true'
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        if: steps.route.outputs.enabled == 'true'
+        with:
+          python-version: '3.12'
+      - name: Download and verify only the base release ZIP
+        if: steps.route.outputs.enabled == 'true'
+        id: asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.route.outputs.version }}
+        run: |
+          set -euo pipefail
+          archive="GraveyardKeeper-Bulgarian-$VERSION.zip"
+          mkdir -p release-assets
+          gh release download "$RELEASE_TAG" --pattern "$archive" --dir release-assets
+          python tools/release_base.py verify --archive "release-assets/$archive" --tag "$RELEASE_TAG"
+          echo "path=release-assets/$archive" >> "$GITHUB_OUTPUT"
+      - name: Verify Nexus destination
+        if: steps.route.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          export ORIGINAL_IDS="$(python -c 'import json; print(",".join(str(m["originalNexusModId"]) for m in json.load(open("release/mods.json"))["mods"]))'),79,215"
+          node .github/scripts/nexus-preflight.mjs
+      - name: Bootstrap first Nexus file
+        if: steps.route.outputs.enabled == 'true' && env.UPLOAD_MODE == 'first'
+        env:
+          RELEASE_ASSET: ${{ steps.asset.outputs.path }}
+          MOD_VERSION: ${{ steps.route.outputs.version }}
+          MOD_DISPLAY_NAME: ${{ env.EXPECTED_FILE_NAME }}
+          MOD_DESCRIPTION: GitHub release ${{ env.RELEASE_TAG }}
+          MOD_FILE_CATEGORY: main
+        run: node .github/scripts/nexus-bootstrap-upload.mjs
+      - name: Update existing base file group
+        if: steps.route.outputs.enabled == 'true' && env.UPLOAD_MODE == 'update'
+        uses: Nexus-Mods/upload-action@c96019556046053aa26044b44396cd38929daf23
+        with:
+          api_key: ${{ secrets.NEXUS_API_KEY }}
+          file_id: ${{ secrets.NEXUS_BULGARIAN_LOCALIZATION_FILE_ID }}
+          filename: ${{ steps.asset.outputs.path }}
+          version: ${{ steps.route.outputs.version }}
+          display_name: ${{ env.EXPECTED_FILE_NAME }}
+          description: GitHub release ${{ env.RELEASE_TAG }}
+          category: main
+          archive_existing_version: false
+          update_mod_version: true

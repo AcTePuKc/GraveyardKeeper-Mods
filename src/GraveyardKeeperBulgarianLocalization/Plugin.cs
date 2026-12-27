@@ -14,7 +14,7 @@ namespace GraveyardKeeperBulgarianLocalization
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "actepukc.graveyardkeeper.bulgarian";
-        public const string Version = "0.0.12";
+        public const string Version = "0.1.0";
         private const string Bulgarian = "bg";
         private const string DisplayName = "Български";
         private static Plugin instance;

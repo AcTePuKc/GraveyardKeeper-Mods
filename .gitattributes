@@ -1,3 +1,4 @@
 # Preserve exact verified Bulgarian JSON bytes across Windows and Linux.
 mods/**/lang/*.bg.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 localization/bg/labels.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+release/README-BASE-BG.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
