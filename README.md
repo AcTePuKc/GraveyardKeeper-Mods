@@ -40,3 +40,7 @@ Pick only the mods whose gameplay changes you want. Download the originals from 
 For obsolete and overlapping mods, see [Outdated / Consolidated](mods/README.md#outdated--consolidated--по-стари-и-обединени-модове). In particular, Rest In Patches replaces the main functions of Fix Player Judder and Footprint Performance; Misc. Bits and Bobs offers a constant movement-speed multiplier as an alternative to SprintOn (not equivalent sprint mechanics). A working standard Configuration Manager is still supported.
 
 For maintainers: [packaging and Nexus workflow](release/README.md) and [per-page setup checklist](release/NEXUS-CHECKLIST-BG.md).
+
+## License
+
+Our own code and code documentation: [MIT](LICENSE). Bulgarian text contributions: [CC BY 4.0](LICENSE-TRANSLATIONS.md). Optional mod Bulgarian JSON contributions may also be integrated under GPL-3.0-only, as described in the translation license. Original game assets, third-party mods and dependencies retain their respective rights and licenses.
