@@ -9,9 +9,21 @@
 - Следвайте инструкциите към отделния превод. При избран български език в играта съвместимите модове зареждат българските си езикови файлове. Настройките им са достъпни с F1, когато самият мод е зареден.
 - **Все още няма публични релийзи.** Когато даден превод бъде публикуван, тук ще се появи пряк линк към неговата страница/изтегляне.
 
+## Препоръчани модове по функция
+
+Само ако искате съответните промени в играта. Следните 18 мода са заредени в тестовата ни инсталация с българските им JSON-и. Това не е списък със задължителни зависимости или пълна гаранция за съвместимост при произволна комбинация.
+
+| Група | Оригинални модове | Какво добавят |
+|---|---|---|
+| Поправки и интерфейс | [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125), [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55), [No Intros](https://www.nexusmods.com/graveyardkeeper/mods/47), [Save Now](https://www.nexusmods.com/graveyardkeeper/mods/41) | Плавно движение, поправки, дребни удобства, пропускане на началните лога и запазване. |
+| Придвижване, време и енергия | [Beam Me Up Gerry](https://www.nexusmods.com/graveyardkeeper/mods/61), [Longer Days](https://www.nexusmods.com/graveyardkeeper/mods/53), [Exhaust-less](https://www.nexusmods.com/graveyardkeeper/mods/42) | Телепортиране, продължителност на деня и разход на енергия. |
+| Инвентар, плячка и търговия | [Where’s Ma Storage](https://www.nexusmods.com/graveyardkeeper/mods/62), [Auto-Loot Heavies](https://www.nexusmods.com/graveyardkeeper/mods/51), [Gerry’s Junk Trunk](https://www.nexusmods.com/graveyardkeeper/mods/64), [Economy Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/67) | Съхранение, събиране на ресурси, продажба и търговия. |
+| Изработка и ресурси | [FasterCraft Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/65), [Give Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/70), [The Seed Equalizer](https://www.nexusmods.com/graveyardkeeper/mods/58), [No Time For Fishing](https://www.nexusmods.com/graveyardkeeper/mods/44), [Where’s Ma Points](https://www.nexusmods.com/graveyardkeeper/mods/71) | Изработка, количества, семена, риболов и технологични точки. |
+| Църква и морга | [Pray The Day Away](https://www.nexusmods.com/graveyardkeeper/mods/72), [Bring Out Yer Dead](https://www.nexusmods.com/graveyardkeeper/mods/73) | Удобства при проповеди и доставки на трупове. |
+
 ## Подготвени ранни бета преводи
 
-16 пакета, общо 637 текста. Структурата е проверена спрямо оригиналните файлове; модовете са заредени в тестовата инсталация, а пълният визуален преглед все още предстои.
+16 отделни пакета в репото, общо 637 текста. Структурата е проверена спрямо оригиналните файлове; модовете са заредени в тестовата инсталация, а пълният визуален преглед все още предстои.
 
 | Оригинален мод | Версия на мода | Текстове | Превод / инструкции | Изтегляне |
 |---|---|---:|---|---|
@@ -35,7 +47,7 @@
 
 ## В процес на проверка
 
-Преведени са още 523 текста за 23 мода и 26 текста за алтернативния Configuration Manager. Източникът е текущият поддържан код на автора; предстои сверяване с действително публикуваните архиви и тест в играта. Тези кандидати все още не са готови за изтегляне.
+Преведени са още 523 текста за 23 мода и 26 текста за алтернативния Configuration Manager. От тях Rest In Patches и Misc. Bits and Bobs (73 текста) са вече сверени с официалните архиви и проверени във F1, но отделните им пакети остават локални. Общият напредък е 18 проверени мода / 710 текста и още 22 файла / 476 текста за проверка. Източникът е текущият поддържан код на автора; предстои сверяване с действително публикуваните архиви и тест в играта. Тези кандидати все още не са готови за изтегляне.
 
 | Оригинален мод | Референтна версия | Текстове | Статус |
 |---|---|---:|---|
@@ -52,13 +64,13 @@
 | [I Neeeed Sticks](https://www.nexusmods.com/graveyardkeeper/mods/56) | 1.6.12 | 4 | Предстои тест |
 | [Keepers Candles](https://www.nexusmods.com/graveyardkeeper/mods/87) | 0.2.1 | 32 | Предстои тест |
 | [Max Buttons Redux](https://www.nexusmods.com/graveyardkeeper/mods/59) | 1.4.0 | 3 | Предстои тест |
-| [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55) | 2.3.7 | 53 | Предстои тест |
+| [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55) | 2.3.7 | 53 | Сверен архив; F1 проверен |
 | [Moar Pallets](https://www.nexusmods.com/graveyardkeeper/mods/157) | 0.1.1 | 18 | Предстои тест |
 | [Moar Wells](https://www.nexusmods.com/graveyardkeeper/mods/158) | 0.1.1 | 8 | Предстои тест |
 | [New Game At Bottom](https://www.nexusmods.com/graveyardkeeper/mods/43) | 2.2.11 | 3 | Предстои тест |
 | [Queue Everything](https://www.nexusmods.com/graveyardkeeper/mods/57) | 2.2.1 | 52 | Предстои тест |
 | [Regeneration Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/66) | 1.1.13 | 12 | Предстои тест |
-| [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | 0.1.7 | 20 | Предстои тест |
+| [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | 0.1.7 | 20 | Сверен архив; F1 проверен |
 | [Show Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/81) | 0.2.0 | 58 | Предстои тест |
 | [Thoughtful Reminders](https://www.nexusmods.com/graveyardkeeper/mods/52) | 2.3.1 | 38 | Предстои тест |
 | [Trees No More](https://www.nexusmods.com/graveyardkeeper/mods/50) | 2.5.15 | 20 | Предстои тест |
