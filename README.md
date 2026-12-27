@@ -19,4 +19,8 @@ The checked early-beta Bulgarian output (10,124 keys, version 0.0.12) is tracked
 
 ## Optional mod translations
 
-16 standalone Bulgarian translation packages (637 strings) are prepared under \`mods/\`. See [release/README.md](release/README.md) for packaging and the disabled-by-default Nexus workflow, and [NEXUS-CHECKLIST-BG.md](release/NEXUS-CHECKLIST-BG.md) for per-page setup. No Nexus pages or public releases have been created.
+[**Browse the Bulgarian mod translation catalog / Каталог на преводите на модове**](mods/README.md).
+
+The catalog lists the original mods, compatible/reference versions, individual installation instructions, translation status and download links when published. The 16 prepared early-beta packages contain 637 strings; another 23 mods (523 strings) and the alternative GYK Configuration Manager (26 strings) are pending archive verification and in-game testing. Install only translations for mods you actually use; the translations do not include the original mods.
+
+For maintainers: [packaging and Nexus workflow](release/README.md) and [per-page setup checklist](release/NEXUS-CHECKLIST-BG.md). No Nexus pages or public releases have been created.
