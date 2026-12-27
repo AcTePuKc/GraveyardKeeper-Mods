@@ -7,7 +7,7 @@
 - Нужен е основният български превод, както и работещ BepInEx 5 **Windows x86** (тестван с 5.4.23.6; [пакет №79](https://www.nexusmods.com/graveyardkeeper/mods/79)).
 - Изтеглете оригиналния мод от страницата му в NexusMods и проверете неговата версия.
 - Следвайте инструкциите към отделния превод. При избран български език в играта съвместимите модове зареждат българските си езикови файлове. Настройките им са достъпни с F1, когато самият мод е зареден.
-- **[Общ пакет Optional Mods Preview 0.1.0](https://github.com/AcTePuKc/GraveyardKeeper-Mods/releases/tag/optional-mods-v0.1.0)** — 39 мода, 1 160 текста. Инсталират се само съвместимите преводи за наличните модове.
+- **[Общ пакет Optional Mods Preview 0.1.0](https://github.com/AcTePuKc/GraveyardKeeper-Mods/releases/tag/optional-mods-v0.1.0)** — 39 мода, 1 160 текста. [Nexus → Optional files](https://www.nexusmods.com/graveyardkeeper/mods/237?tab=files). Инсталират се само съвместимите преводи за наличните модове.
 
 ## Препоръчани модове по функция
 

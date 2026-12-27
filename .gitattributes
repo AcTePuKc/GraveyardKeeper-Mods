@@ -2,3 +2,7 @@
 mods/**/lang/*.bg.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 localization/bg/labels.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 release/README-BASE-BG.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve verified preview data and consistent cross-platform packaging.
+mods/preview/**/*.bg.json -text
+release/optional-preview/* text eol=lf
