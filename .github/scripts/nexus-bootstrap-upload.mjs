@@ -40,7 +40,17 @@ if (!modId) throw new Error('Nexus mod page returned no API mod ID. No upload wa
 
 const files = await expectJson(await api(`/mods/${encodeURIComponent(modId)}/files`), 'Check existing Nexus files');
 const existingFiles = files?.data?.mod_files || [];
-if (!Array.isArray(files?.data?.mod_files) || existingFiles.length !== 0) {
+const optionalPreview = process.env.OPTIONAL_PREVIEW === 'true';
+if (optionalPreview) {
+  const base = existingFiles.find(f => String(f.id) === process.env.NEXUS_BASE_FILE_ID);
+  if (gameDomain !== 'graveyardkeeper' || modPageId !== '237' || category !== 'optional' ||
+      page.data.name !== 'Bulgarian Localization' ||
+      name !== 'Graveyard Keeper - Optional Mods Bulgarian Preview' ||
+      !base || base.name !== 'Graveyard Keeper - Bulgarian Localization' ||
+      existingFiles.some(f => f.name === name)) {
+    throw new Error('Optional preview destination or base group mismatch; upload refused.');
+  }
+} else if (!Array.isArray(files?.data?.mod_files) || existingFiles.length !== 0) {
   throw new Error('Page already contains a file or the file list could not be read. Inspect Nexus before retrying.');
 }
 
@@ -103,7 +113,7 @@ const file = await expectJson(await api('/mod-files', {
     primary_mod_manager_download: false,
     allow_mod_manager_download: true,
     show_requirements_pop_up: false,
-    update_mod_version: true,
+    update_mod_version: !optionalPreview,
   }),
 }), 'Create first Nexus mod file');
 

@@ -17,3 +17,7 @@ Archive: `build/releases/GraveyardKeeper-Bulgarian-0.1.0.zip`. Only our DLL, Bul
 ## Optional translations
 
 Prefer upstream integration with p1xel8ted once the base page is live. If distributing ourselves, use one optional pack including a guarded installer for installed compatible mods; separate version, tag (e.g. `optional-mods-v0.1.0`), and file group (e.g. `NEXUS_OPTIONAL_MODS_FILE_ID`), no base DLL or labels. A future separate workflow must use category `optional` and `update_mod_version: false`. Existing per-mod pipelines stay disabled pending tests and upstream decision. No need for 39 pages by default.
+
+## Optional Mods Preview — separate file group
+
+Package: `python tools/release_optional_preview.py package`. Tag: `optional-mods-v0.1.0` (prerelease, not latest). First upload: run **Publish optional mods preview to Nexus** manually with mode `first`. It verifies base page/group and creates only the optional group with no mod-version change. After the first upload, verify its permanent group ID in Files > Advanced, then set `NEXUS_OPTIONAL_MODS_FILE_ID` (not the API response ID). Subsequent optional releases update only that group. Never reuse the base file ID. Archive contains 39 compatible BG JSONs, installer and licenses.
