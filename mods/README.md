@@ -45,36 +45,36 @@
 | [Where's Ma Storage](https://www.nexusmods.com/graveyardkeeper/mods/62) | 2.2.4 | 100 | [v0.1.0](wheres-ma-storage-bg/README-BG.txt) | Предстои |
 
 
-## В процес на проверка
+## Допълнително проверени модове и кандидат за F1 менюто
 
-Преведени са още 523 текста за 23 мода и 26 текста за алтернативния Configuration Manager. От тях Rest In Patches и Misc. Bits and Bobs (73 текста) са вече сверени с официалните архиви и проверени във F1, но отделните им пакети остават локални. Общият напредък е 18 проверени мода / 710 текста и още 22 файла / 476 текста за проверка. Източникът е текущият поддържан код на автора; предстои сверяване с действително публикуваните архиви и тест в играта. Тези кандидати все още не са готови за изтегляне.
+Всички 23 допълнителни публикувани мода (523 текста) са сверени с оригиналните им официални архиви и българските им файлове са заредени в изолирани F1 тестове. Общият резултат е 39 мода / 1 160 текста. GYK Configuration Manager (26 текста) е проверен само спрямо изходния код; предстои тест след наличието на официален компилиран пакет. Допълнителните файлове остават в локалния архив за преглед от автора. Пълна проверка в игровите сцени не е приключила.
 
 | Оригинален мод | Референтна версия | Текстове | Статус |
 |---|---|---:|---|
-| [Add Straight To Table](https://www.nexusmods.com/graveyardkeeper/mods/49) | 2.4.13 | 3 | Предстои тест |
-| [Alchemy Research Redux](https://www.nexusmods.com/graveyardkeeper/mods/90) | 0.1.9 | 14 | Предстои тест |
-| [Apple Trees Enhanced](https://www.nexusmods.com/graveyardkeeper/mods/54) | 2.7.15 | 27 | Предстои тест |
-| [Dead Giveaway](https://www.nexusmods.com/graveyardkeeper/mods/159) | 0.1.1 | 32 | Предстои тест |
-| [Decomp Delight](https://www.nexusmods.com/graveyardkeeper/mods/86) | 0.2.0 | 45 | Предстои тест |
-| [Fog Be Gone](https://www.nexusmods.com/graveyardkeeper/mods/46) | 3.4.15 | 10 | Предстои тест |
-| [Get Outta Ma Way](https://www.nexusmods.com/graveyardkeeper/mods/88) | 0.1.8 | 19 | Предстои тест |
-| [Grave Changes Redux](https://www.nexusmods.com/graveyardkeeper/mods/89) | 0.2.0 | 14 | Предстои тест |
-| [GYK Configuration Manager](https://github.com/p1xel8ted/Graveyard-Keeper-Mods/tree/main/src/GYKConfigurationManager) | 0.1.0 | 26 | Предстои тест |
-| [I Build Where I Want](https://www.nexusmods.com/graveyardkeeper/mods/60) | 1.7.13 | 25 | Предстои тест |
-| [I Neeeed Sticks](https://www.nexusmods.com/graveyardkeeper/mods/56) | 1.6.12 | 4 | Предстои тест |
-| [Keepers Candles](https://www.nexusmods.com/graveyardkeeper/mods/87) | 0.2.1 | 32 | Предстои тест |
-| [Max Buttons Redux](https://www.nexusmods.com/graveyardkeeper/mods/59) | 1.4.0 | 3 | Предстои тест |
+| [Add Straight To Table](https://www.nexusmods.com/graveyardkeeper/mods/49) | 2.4.13 | 3 | Сверен архив; BG зареден във F1 |
+| [Alchemy Research Redux](https://www.nexusmods.com/graveyardkeeper/mods/90) | 0.1.9 | 14 | Сверен архив; BG зареден във F1 |
+| [Apple Trees Enhanced](https://www.nexusmods.com/graveyardkeeper/mods/54) | 2.7.15 | 27 | Сверен архив; BG зареден във F1 |
+| [Dead Giveaway](https://www.nexusmods.com/graveyardkeeper/mods/159) | 0.1.1 | 32 | Сверен архив; BG зареден във F1 |
+| [Decomp Delight](https://www.nexusmods.com/graveyardkeeper/mods/86) | 0.2.0 | 45 | Сверен архив; BG зареден във F1 |
+| [Fog Be Gone](https://www.nexusmods.com/graveyardkeeper/mods/46) | 3.4.15 | 10 | Сверен архив; BG зареден във F1 |
+| [Get Outta Ma Way](https://www.nexusmods.com/graveyardkeeper/mods/88) | 0.1.8 | 19 | Сверен архив; BG зареден във F1 |
+| [Grave Changes Redux](https://www.nexusmods.com/graveyardkeeper/mods/89) | 0.2.0 | 14 | Сверен архив; BG зареден във F1 |
+| [GYK Configuration Manager](https://github.com/p1xel8ted/Graveyard-Keeper-Mods/tree/main/src/GYKConfigurationManager) | 0.1.0 | 26 | Само проверен изходен код; чака официален пакет |
+| [I Build Where I Want](https://www.nexusmods.com/graveyardkeeper/mods/60) | 1.7.13 | 25 | Сверен архив; BG зареден във F1 |
+| [I Neeeed Sticks](https://www.nexusmods.com/graveyardkeeper/mods/56) | 1.6.12 | 4 | Сверен архив; BG зареден във F1 |
+| [Keepers Candles](https://www.nexusmods.com/graveyardkeeper/mods/87) | 0.2.1 | 32 | Сверен архив; BG зареден във F1 |
+| [Max Buttons Redux](https://www.nexusmods.com/graveyardkeeper/mods/59) | 1.4.0 | 3 | Сверен архив; BG зареден във F1 |
 | [Misc. Bits and Bobs](https://www.nexusmods.com/graveyardkeeper/mods/55) | 2.3.7 | 53 | Сверен архив; F1 проверен |
-| [Moar Pallets](https://www.nexusmods.com/graveyardkeeper/mods/157) | 0.1.1 | 18 | Предстои тест |
-| [Moar Wells](https://www.nexusmods.com/graveyardkeeper/mods/158) | 0.1.1 | 8 | Предстои тест |
-| [New Game At Bottom](https://www.nexusmods.com/graveyardkeeper/mods/43) | 2.2.11 | 3 | Предстои тест |
-| [Queue Everything](https://www.nexusmods.com/graveyardkeeper/mods/57) | 2.2.1 | 52 | Предстои тест |
-| [Regeneration Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/66) | 1.1.13 | 12 | Предстои тест |
+| [Moar Pallets](https://www.nexusmods.com/graveyardkeeper/mods/157) | 0.1.1 | 18 | Сверен архив; BG зареден във F1 |
+| [Moar Wells](https://www.nexusmods.com/graveyardkeeper/mods/158) | 0.1.1 | 8 | Сверен архив; BG зареден във F1 |
+| [New Game At Bottom](https://www.nexusmods.com/graveyardkeeper/mods/43) | 2.2.11 | 3 | Сверен архив; BG зареден във F1 |
+| [Queue Everything](https://www.nexusmods.com/graveyardkeeper/mods/57) | 2.2.1 | 52 | Сверен архив; BG зареден във F1 |
+| [Regeneration Reloaded](https://www.nexusmods.com/graveyardkeeper/mods/66) | 1.1.13 | 12 | Сверен архив; BG зареден във F1 |
 | [Rest In Patches](https://www.nexusmods.com/graveyardkeeper/mods/125) | 0.1.7 | 20 | Сверен архив; F1 проверен |
-| [Show Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/81) | 0.2.0 | 58 | Предстои тест |
-| [Thoughtful Reminders](https://www.nexusmods.com/graveyardkeeper/mods/52) | 2.3.1 | 38 | Предстои тест |
-| [Trees No More](https://www.nexusmods.com/graveyardkeeper/mods/50) | 2.5.15 | 20 | Предстои тест |
-| [Wheres Ma Veggies](https://www.nexusmods.com/graveyardkeeper/mods/76) | 0.1.12 | 13 | Предстои тест |
+| [Show Me Moar](https://www.nexusmods.com/graveyardkeeper/mods/81) | 0.2.0 | 58 | Сверен архив; BG зареден във F1 |
+| [Thoughtful Reminders](https://www.nexusmods.com/graveyardkeeper/mods/52) | 2.3.1 | 38 | Сверен архив; BG зареден във F1 |
+| [Trees No More](https://www.nexusmods.com/graveyardkeeper/mods/50) | 2.5.15 | 20 | Сверен архив; BG зареден във F1 |
+| [Wheres Ma Veggies](https://www.nexusmods.com/graveyardkeeper/mods/76) | 0.1.12 | 13 | Сверен архив; BG зареден във F1 |
 
 
 **Важно:** GYK Configuration Manager е отделна алтернативна версия на F1 менюто, а не превод, който се поставя върху стандартния Configuration Manager. Не ги инсталирайте едновременно. Някои игрови модове имат зависимости или конфликти; проверете оригиналните им описания преди инсталация.

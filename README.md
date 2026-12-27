@@ -25,7 +25,7 @@ The checked early-beta Bulgarian output (10,124 keys, version 0.1.0) is tracked 
 
 [**Browse the Bulgarian mod translation catalog / Каталог на преводите на модове**](mods/README.md).
 
-All 40 native Bulgarian language files have been drafted (39 game mods and the alternative GYK Configuration Manager, 1,186 strings). **21 mods / 803 strings** match their released English resources and have been loaded in our test installation; F1 localization has been checked, but full gameplay coverage remains pending. The remaining **19 files / 383 strings** match upstream source and await published archive and runtime checks. The optional translations are not yet released on Nexus; integration with p1xel8ted has been proposed. The main game translation works independently and does not bundle any other mods.
+All 40 native Bulgarian language files have been drafted (39 game mods and the alternative GYK Configuration Manager, 1,186 strings). **All 39 published mods / 1,160 strings** match their exact released English resources and their Bulgarian JSON files loaded in controlled main-menu/F1 test batches. Full gameplay coverage remains pending. The remaining GYK Configuration Manager (26 strings) matches upstream source, but no official compiled archive has been located yet. Our normal test profile retains 21 selected mods; the other 18 were checked in isolated batches. The optional translations are not yet released on Nexus; integration with p1xel8ted has been proposed. The main game translation works independently and does not bundle any other mods.
 
 ### Recommended optional mods (tested installation)
 
